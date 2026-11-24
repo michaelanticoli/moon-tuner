@@ -11,6 +11,9 @@
 export const ED_EST = "Est. MMXIV";
 export const ED_CONTACT_EMAIL = "hello@moontuner.xyz";
 
+/** The Lunar Chaperone lives as its own app; both its links point here. */
+export const CHAPERONE_URL = "https://lunar-chaperone.lovable.app";
+
 export const ED_SUBTITLE = "Lunar Alignment System";
 
 export const ED_DESCRIPTOR = [
@@ -67,7 +70,7 @@ export const ED_DOORS: ReadonlyArray<EdDoor> = [
     verb: "Practice",
     title: "Lunar Chaperone",
     line: "Twenty-four half-moon workbooks in one continuous loop, opening on the half-cycle overhead now.",
-    href: "/lunar-chaperone",
+    href: CHAPERONE_URL,
     icon: "chaperone",
   },
   {
@@ -128,14 +131,14 @@ export interface EdTool {
   href: string;
 }
 
-/** Index of Tools — every entry links to a live route in src/App.tsx. */
+/** Index of Tools — each entry links to a route in src/App.tsx, or to a full URL for tools hosted elsewhere. */
 export const ED_TOOLS: ReadonlyArray<EdTool> = [
   { id: "MT-01", title: "PHASECRAFT: The Moontuner Method", group: "learn", format: "Book · Moontuner Press", href: "/book" },
   { id: "MT-02", title: "Today's Signature", group: "learn", format: "Live Tool", href: "/phasecraft" },
   { id: "MT-03", title: "The 96 Matrix", group: "learn", format: "Reference", href: "/phasecraft/matrix" },
   { id: "MT-04", title: "Lunar Calendar", group: "learn", format: "Calendar", href: "/phasecraft/calendar" },
   { id: "MT-05", title: "Phasecraft School", group: "learn", format: "Course · Six Modules", href: "/school" },
-  { id: "MT-06", title: "The Lunar Chaperone", group: "practice", format: "Workbook Series", href: "/lunar-chaperone" },
+  { id: "MT-06", title: "The Lunar Chaperone", group: "practice", format: "Workbook Series", href: CHAPERONE_URL },
   { id: "MT-07", title: "Workbook Program", group: "practice", format: "Twenty-Four Half-Cycles", href: "/program" },
   { id: "MT-08", title: "Persona Edition", group: "practice", format: "Personal Workbooks", href: "/program/persona" },
   { id: "MT-09", title: "Astro-Harmonic Symphony", group: "hear", format: "Composition · Narrated Reading", href: "/quantumelodic" },

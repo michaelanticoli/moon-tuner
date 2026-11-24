@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { EdLink } from "./EdLink";
 import { ArrowUpRight } from "lucide-react";
 import { ED_GROUP_LABEL, ED_INDEX_FILTERS, ED_TOOLS, type IndexGroup } from "./editorialData";
 import { Reveal } from "./Reveal";
@@ -69,8 +69,8 @@ export function EdIndex() {
         <ul aria-label="Tools">
           {rows.map((t) => (
             <li key={t.id} className="border-b border-black/15">
-              <Link
-                to={t.href}
+              <EdLink
+                href={t.href}
                 className="group grid grid-cols-[1fr_auto] gap-x-6 gap-y-2 py-6 text-black md:grid-cols-12 md:items-baseline md:gap-6 md:py-7"
               >
                 <span className="ed-label order-1 text-black/50 md:col-span-2">{t.id}</span>
@@ -95,7 +95,7 @@ export function EdIndex() {
                     className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                   />
                 </span>
-              </Link>
+              </EdLink>
             </li>
           ))}
         </ul>

@@ -33,7 +33,11 @@ manifesto line changes, update it there too.
 
 ## Common edits
 
-- **Add a tool:** add a row to `ED_TOOLS` with a route that exists in `src/App.tsx`.
+- **Add a tool:** add a row to `ED_TOOLS` with a route that exists in `src/App.tsx`,
+  or a full `https://` URL for a tool hosted elsewhere (`EdLink` handles both).
+- **Lunar Chaperone** links (door 02 and MT-06) go to the standalone app at
+  `https://lunar-chaperone.lovable.app`. Change `CHAPERONE_URL` in
+  `editorialData.ts` to move them.
 - **Make it the homepage:** in `src/App.tsx`, change `<Route path="/" …>` to
   `element={<Editorial />}`, and keep the current landing reachable at
   another path.

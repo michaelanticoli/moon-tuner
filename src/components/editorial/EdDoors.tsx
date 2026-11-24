@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { EdLink } from "./EdLink";
 import { ArrowUpRight, BookOpen, CalendarRange, MoonStar, Music2, type LucideIcon } from "lucide-react";
 import { ED_DOORS, type DoorIconKey } from "./editorialData";
 import { Reveal } from "./Reveal";
@@ -34,8 +34,8 @@ export function EdDoors() {
           const Icon = ICONS[d.icon];
           return (
             <Reveal as="li" key={d.key} delay={i * 0.06} className="flex">
-              <Link
-                to={d.href}
+              <EdLink
+                href={d.href}
                 className="group flex w-full flex-col justify-between gap-12 bg-white p-8 text-black transition-colors duration-300 ease-out hover:bg-black hover:text-white focus-visible:bg-black focus-visible:text-white focus-visible:outline-none sm:min-h-[22rem] lg:min-h-[26rem] lg:p-10"
               >
                 <div className="flex items-start justify-between">
@@ -56,7 +56,7 @@ export function EdDoors() {
                     />
                   </span>
                 </div>
-              </Link>
+              </EdLink>
             </Reveal>
           );
         })}
