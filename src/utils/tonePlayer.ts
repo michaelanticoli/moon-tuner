@@ -33,6 +33,67 @@ export async function renderScoreToAudioUrl(score: Score): Promise<string> {
   return URL.createObjectURL(blob);
 }
 
+/**
+ * Lean offline render for interactive use (Chart Song Studio).
+ *
+ * renderScoreToAudioUrl gives every track its own reverb and chorus, which is
+ * ten convolution reverbs for a full chart and can take over a minute on a
+ * phone. This version sends each track to ONE shared reverb at the track's own
+ * reverbWet level, adds chorus only where it is audible, renders at 32 kHz,
+ * and leaves a short tail so the last notes ring out. Same score, same voices.
+ */
+export async function renderScoreLean(
+  score: Score,
+  { sampleRate = 32000, tail = 3 }: { sampleRate?: number; tail?: number } = {},
+): Promise<string> {
+  const buffer = await Tone.Offline(
+    async ({ transport }) => {
+      transport.bpm.value = score.bpm;
+      const limiter = new Tone.Limiter(-1).toDestination();
+      const reverb = new Tone.Reverb({ decay: 5, preDelay: 0.02, wet: 1 }).connect(limiter);
+      await reverb.ready;
+
+      for (const track of score.tracks) {
+        const p = track.synthParams;
+        const dry = new Tone.Gain(1 - p.reverbWet * 0.6).connect(limiter);
+        const send = new Tone.Gain(p.reverbWet).connect(reverb);
+        const synth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: mapOscType(p.oscillatorType) },
+          envelope: { attack: p.attackTime, decay: p.decayTime, sustain: p.sustainLevel, release: p.releaseTime },
+          volume: Tone.gainToDb(p.weight * 0.5),
+        });
+        synth.maxPolyphony = 8;
+        if (p.chorusWet >= 0.25) {
+          const chorus = new Tone.Chorus({ frequency: 1.5, delayTime: 3.5, depth: 0.5, wet: p.chorusWet }).start();
+          synth.connect(chorus);
+          chorus.fan(dry, send);
+        } else {
+          synth.fan(dry, send);
+        }
+
+        for (const note of track.notes) {
+          const freq = Tone.Frequency(note.pitch, 'midi').toFrequency();
+          const vel = note.velocity / 127;
+          transport.schedule((time) => {
+            try {
+              synth.triggerAttackRelease(freq, note.duration, time, vel);
+            } catch {
+              // ignore scheduling errors during offline rendering
+            }
+          }, note.time);
+        }
+      }
+      transport.start();
+    },
+    score.totalDuration + tail,
+    2,
+    sampleRate,
+  );
+
+  const wav = audioBufferToWav(buffer.get()!);
+  return URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
+}
+
 interface TonePlayer {
   track: ScoreTrack;
   synth: Tone.PolySynth;

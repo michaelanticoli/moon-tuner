@@ -150,7 +150,7 @@
   html {
     scroll-behavior: smooth;
     /* Keep in-page anchors (#begin, #astro-harmonic-symphony…) clear of the fixed nav. */
-    scroll-padding-top: 76px;
+    scroll-padding-top: 108px;
   }
 
   body {

@@ -15,7 +15,9 @@ const TILES = [
   { to: "/lunar-cipher", title: "Lunar Cipher", desc: "2026 calendar (overlaid on your chart when birth data is set).", icon: <Calendar className="w-4 h-4" /> },
 ];
 
-const HIDE_ON = ["/auth", "/studio", "/total-tuner", "/links", "/editorial"];
+const HIDE_ON = ["/auth", "/studio", "/total-tuner", "/links", "/sky", "/sound", "/practice", "/toolkit", "/library"];
+// Pages on the new editorial shell carry their own calls to action.
+const HIDE_EXACT = ["/"];
 
 export function ReportLauncher() {
   const [open, setOpen] = useState(false);
@@ -24,7 +26,7 @@ export function ReportLauncher() {
   const loc = useLocation();
   const ready = isCompleteBirth(birth);
 
-  if (HIDE_ON.some((p) => loc.pathname.startsWith(p))) return null;
+  if (HIDE_EXACT.includes(loc.pathname) || HIDE_ON.some((p) => loc.pathname.startsWith(p))) return null;
 
   return (
     <>
