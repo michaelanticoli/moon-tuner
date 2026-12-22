@@ -10,7 +10,7 @@
 .ed {
   --ed-ink: #000;
   --ed-paper: #fff;
-  --ed-nav-h: 56px;
+  --ed-nav-h: var(--site-header-h);
 
   background: var(--ed-paper);
   color: var(--ed-ink);
@@ -33,7 +33,11 @@
 }
 
 /* Small uppercase metadata — navigation, labels, numbering. */
-:where(.ed-label) {
+:where(.ed-label),
+/* Tailwind's preflight resets type on <button> at (0,0,1), which would beat
+   the zero-specificity rule above. This selector is (0,0,2): it still beats
+   preflight but loses to any Tailwind utility (0,1,0). */
+button:where(.ed-label):not(svg) {
   font-size: 0.6875rem; /* 11px */
   line-height: 1.4;
   font-weight: 500;
@@ -55,25 +59,15 @@
   outline-offset: 4px;
 }
 
-/* Anchor targets clear the fixed navigation bar. */
-.ed [id] {
-  scroll-margin-top: calc(var(--ed-nav-h) + 24px);
-}
-/* The Index section opens with its own generous padding; land it just below the bar. */
-.ed #index {
-  scroll-margin-top: 0;
-}
 
-/* The app sets a global scroll-padding for its own nav; the page manages
-   offsets per target above, so clear it while the page is mounted. */
-html:has(.ed) {
-  scroll-padding-top: 0;
-  scroll-behavior: auto;
+/* Shared shell measurements: header = Moon bar + nav bar. */
+:root {
+  --site-moonbar-h: 32px;
+  --site-nav-h: 60px;
+  --site-header-h: calc(var(--site-moonbar-h) + var(--site-nav-h));
 }
-@media (prefers-reduced-motion: no-preference) {
-  html:has(.ed) {
-    scroll-behavior: smooth;
-  }
+html {
+  scroll-padding-top: calc(var(--site-header-h) + 16px);
 }
 
 /* The supplied logo files sit on white grounds; multiply lets the hero

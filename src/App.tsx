@@ -16,7 +16,11 @@ import { PHASE_2_ENABLED, PHASE_3_ENABLED } from "@/lib/featureFlags";
 const Index = lazy(() => import("./pages/Index"));
 const SpiralLanding = lazy(() => import("./pages/SpiralLanding"));
 const V3Landing = lazy(() => import("./pages/V3Landing"));
-const Editorial = lazy(() => import("./pages/Editorial"));
+const Home = lazy(() => import("./pages/Home"));
+const RoomHub = lazy(() => import("./pages/RoomHub"));
+const Library = lazy(() => import("./pages/Library"));
+const LibraryWork = lazy(() => import("./pages/LibraryWork"));
+const ChartSong = lazy(() => import("./pages/ChartSong"));
 const Method = lazy(() => import("./pages/Method"));
 const Manifesto = lazy(() => import("./pages/Manifesto"));
 const Philosophy = lazy(() => import("./pages/Philosophy"));
@@ -103,12 +107,20 @@ function AnimatedRoutes() {
       <Suspense fallback={<div style={{ minHeight: "100vh", background: "#07080c" }} />}>
         <Routes location={location}>
           {/* ── Phase 1 — Core public routes ──────────────────────────── */}
-          <Route path="/" element={<SpiralLanding />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/spiral" element={<SpiralLanding />} />
+          <Route path="/sky" element={<RoomHub room="sky" />} />
+          <Route path="/sound" element={<RoomHub room="sound" />} />
+          <Route path="/sound/compose" element={<ChartSong />} />
+          <Route path="/practice" element={<RoomHub room="practice" />} />
+          <Route path="/toolkit" element={<RoomHub room="toolkit" />} />
+          <Route path="/library" element={<Library />} />
+          <Route path="/library/:slug" element={<LibraryWork />} />
           <Route path="/classic" element={<Index />} />
           <Route path="/v3" element={<V3Landing />} />
           {/* Monochrome editorial edition of the site (draft; candidate for "/") */}
-          <Route path="/editorial" element={<Editorial />} />
-          <Route path="/press" element={<Navigate to="/editorial" replace />} />
+          <Route path="/editorial" element={<Navigate to="/" replace />} />
+          <Route path="/press" element={<Navigate to="/" replace />} />
           <Route path="/today" element={<Today />} />
           <Route path="/harmonic-profile" element={<HarmonicProfile />} />
           <Route path="/journal" element={<Journal />} />
